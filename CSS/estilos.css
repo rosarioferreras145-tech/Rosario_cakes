@@ -1,0 +1,473 @@
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffffff;
+}
+
+.barra-flotante {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 0;
+    background-color: transparent !important;
+    z-index: 1000;
+    border: none;
+}
+
+.contenedor-menu {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    background-color: transparent;
+}
+
+.link-menu {
+    color: #b88a2c !important;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.seccion-portada {
+    padding-top: 0;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.imagen-portada {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.seccion-nosotros {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.titulo-seccion {
+    font-family: 'Cormorant Garamond', serif;
+    color: #b88a2c;
+    font-size: 45px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.titulo-seccion::after {
+    content: "◇";
+    display: block;
+    color: #b88a2c;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.texto-nosotros {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.imagen-historia {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.seccion-mision {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.contenedor-mision {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    text-align: center;
+    padding: 40px;
+    border: 1px solid #e6d5b8;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #b88a2c;
+    font-size: 32px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.card h3::after {
+    content: "— ✧ —";
+    display: block;
+    color: #b88a2c;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.card p {
+    font-family: 'Montserrat', sans-serif;
+    color: #4a4a4a;
+    line-height: 1.8;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.seccion-menu {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.producto-card {
+    border: 1px solid #b88a2c;
+    padding: 25px;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-10px);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #40e0d0;
+}
+
+.producto-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #b88a2c;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.precio {
+    font-family: 'Montserrat', sans-serif;
+    color: #40e0d0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* GALERÍA */
+.seccion-galeria {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #ffffff;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nombre-album {
+    font-family: 'Cormorant Garamond', serif;
+    color: #b88a2c;
+    font-size: 32px;
+    margin: 15px 0 10px 0;
+    text-align: center;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 10px;
+    margin-top: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.producto-item {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.producto-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(184, 138, 44, 0.2);
+    border-color: #b88a2c;
+}
+
+.producto-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.btn-ver-mas {
+    display: block;
+    margin: 0 auto;
+    background: #40e0d0;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-ver-mas:hover {
+    background: #36c5b8;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    overflow: auto;
+    backdrop-filter: blur(5px);
+}
+
+.modal-contenido {
+    background: #ffffff;
+    margin: 5% auto;
+    padding: 40px;
+    width: 80%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 3px solid #b88a2c;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+}
+
+.cerrar {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 40px;
+    color: #b88a2c;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .contenedor-productos {
+        flex-direction: column;
+        align-items: center;
+    }
+    .modal-contenido {
+        width: 95%;
+        padding: 20px;
+    }
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+    }
+}
+
+.contenedor-contacto-pedidos {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 40px !important;
+    padding: 40px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.bloque-contacto, .bloque-pedido {
+    width: 350px !important;
+    flex: 0 0 350px !important;
+    padding: 25px !important;
+    border: 2px solid #b88a2c !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+.bloque-contacto .titulo-compacto {
+    color: #40e0d0 !important;
+}
+
+.redes-sociales {
+    margin-top: 20px;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.redes-sociales a {
+    color: #b88a2c;
+    transition: all 0.3s ease;
+}
+
+.redes-sociales a:hover {
+    color: #40e0d0;
+    transform: translateY(-5px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#contacto-pedidos {
+    scroll-margin-top: 100px;
+}
+
+.texto-redes {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px !important;
+    text-align: center;
+}
+
+.seccion-cursos {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #ffffff;
+    width: 100%;
+}
+
+.seccion-cursos h2 {
+    color: #00cec9;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.seccion-cursos > p {
+    color: #555555;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cursos-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px auto 0 auto;
+    max-width: 900px;
+}
+
+.curso-card {
+    background: #fdfdfd;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    width: 300px;
+    padding: 20px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.curso-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.curso-card h3 {
+    color: #fd79a8;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.curso-card p {
+    color: #666666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.precio-curso {
+    background-color: #00cec9;
+    color: #ffffff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: auto;
+}
+
+footer {
+    background-color: #fcf9f5 !important;
+    color: #666 !important;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 0.95rem;
+    border-top: 1px solid #e0d8cc !important;
+    margin-top: 30px;
+}
+
+footer a {
+    color: #fd79a8 !important;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

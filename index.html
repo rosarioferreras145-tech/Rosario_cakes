@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rosario Cakes | Repostería Artesanal en SDE</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="modal-confirmacion" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">×</span>
+            <h2>Resumen del Pedido</h2>
+            <p id="resumen-pedido"></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <button class="btn-ver-mas" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+                <button class="btn-ver-mas" onclick="enviarGmail()" style="background:#d93025; color:white; border:1px solid #b92b20;">Enviar factura por Gmail</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="barra-flotante">
+        <nav class="contenedor-menu">
+            <a href="#inicio" class="link-menu">Inicio</a>
+            <a href="#nosotros" class="link-menu">Nosotros</a>
+            <a href="#menu" class="link-menu">Productos</a>
+            <a href="#galeria" class="link-menu">Galería</a>
+            <a href="#pedidos" class="link-menu">PEDIDOS</a>
+            <a href="#cursos" class="link-menu">Cursos</a>
+            <a href="#contacto-pedidos" class="link-menu">Contacto</a>
+            <a href="#resenas" class="link-menu">Reseñas</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="seccion-portada">
+        <img src="IMG/imagen-rosario-cakes.png" alt="Bienvenida a Rosario Cakes" class="imagen-portada">
+    </section>
+
+    <div style="text-align: center; margin-top: 15px; margin-bottom: 20px;">
+        <a href="#contacto-pedidos" style="display: inline-block; padding: 20px 40px; background: linear-gradient(135deg, #fdfbf7 0%, #e6d5b8 100%); border: 2px solid #b88a2c; color: #5a4a33; text-decoration: none; font-family: 'Georgia', serif; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; border-radius: 8px; box-shadow: 0 4px 15px rgba(184, 138, 44, 0.3); cursor: pointer;">
+            ¡Haz tu pedido aquí!
+        </a>
+    </div>
+
+    <section id="nosotros" class="seccion-nosotros">
+        <h2 class="titulo-seccion">Nuestra Historia</h2>
+        <p class="texto-nosotros">Rosario Cakes es un emprendimiento de repostería artesanal que nace desde el hogar con el propósito de crear postres únicos para momentos especiales. Cada creación es elaborada con dedicación, calidad y amor por los detalles.</p>
+        <img src="IMG/portada-historia.jpg" alt="Nuestra Historia" class="imagen-historia">
+    </section>
+
+    <section id="mision-vision" class="seccion-mision">
+        <div class="contenedor-mision">
+            <div class="card"><h3>Misión</h3><p>Crear experiencias dulces inolvidables, combinando técnica artesanal y los ingredientes más finos para cada celebración especial.</p></div>
+            <div class="card"><h3>Visión</h3><p>Ser reconocidos en Santo Domingo Este como el referente de repostería artesanal de lujo, marcando tendencia por nuestra calidad y diseño exclusivo.</p></div>
+            <div class="card"><h3>Valores</h3><p>Amor por el detalle, compromiso con la calidad, pasión por el arte dulce e innovación constante en cada receta.</p></div>
+        </div>
+    </section>
+
+    <section id="menu" class="seccion-menu">
+        <h2 class="titulo-seccion">Nuestro Menú</h2>
+        <div class="contenedor-productos">
+            <div class="producto-card"><img src="IMG/prod-bizcocho.jpg" alt="Bizcocho Personalizado"><h3>Bizcochos Personalizados</h3><p class="precio">Desde $1800</p></div>
+            <div class="producto-card"><img src="IMG/prod-cupcakes.jpg" alt="Cupcakes"><h3>Cupcakes Finos</h3><p class="precio">Desde RD 120 c/u</p></div>
+            <div class="producto-card"><img src="IMG/prod-brownies.jpg" alt="Brownies"><h3>Brownies Artesanales</h3><p class="precio">Desde RD80 c/u</p></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA CON PRODUCTOS DIRECTOS -->
+    <section id="galeria" class="seccion-galeria">
+        <h2 class="titulo-seccion">Nuestras Creaciones</h2>
+        
+        <!-- Subsección Bizcochos Artesanales -->
+        <div style="margin-top: 40px;">
+            <h3 class="nombre-album" style="margin-bottom: 20px;">Bizcochos Artesanales</h3>
+            <div id="galeria-bizcochos-directa" class="galeria-grid"></div>
+        </div>
+
+        <!-- Subsección Postres Finos -->
+        <div style="margin-top: 50px;">
+            <h3 class="nombre-album" style="margin-bottom: 20px;">Postres Finos</h3>
+            <div id="galeria-postres-directa" class="galeria-grid"></div>
+        </div>
+    </section>
+
+    <section id="pedidos" style="padding: 60px 20px; background-color: #fcf9f5; text-align: center;">
+        <div style="max-width: 760px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e0d8cc;">
+            <div style="margin-bottom: 20px;">
+                <a href="https://www.pedidosya.com.do" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ea0029; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(234,0,41,0.3);">
+                    <span>🛵 ¡También estamos en PedidosYa! Pídenos aquí</span>
+                </a>
+            </div>
+
+            <h2 style="color: #fd79a8; margin-bottom: 10px;">Haz tu Pedido Rápido</h2>
+            <p style="color: #666; margin-bottom: 25px;">Agrega tus productos, ingresa tu correo y recibe el recibo del total por email.</p>
+
+            <div style="text-align: left; display: flex; flex-direction: column; gap: 16px;">
+                <div style="background: #fffaf3; border: 1px solid #e6d5b8; padding: 16px; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <strong style="color: #5a4a33;">Tu carrito de compra</strong>
+                        <span id="contador-carrito" style="background: #f6c5d0; color: #8a3f4f; padding: 4px 10px; border-radius: 999px; font-size: 0.9rem;">0 productos</span>
+                    </div>
+                    <div id="lista-carrito" style="display: flex; flex-direction: column; gap: 10px;">
+                        <p id="carrito-vacio" style="margin: 0; color: #777;">Aún no has agregado productos.</p>
+                    </div>
+                    <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: #5a4a33;">
+                        <span>Total estimado:</span>
+                        <span id="total-carrito">RD$ 0.00</span>
+                    </div>
+                </div>
+
+                <label style="font-weight: 500; color: #444;">Tu nombre</label>
+                <input type="text" id="nombre-cliente-carrito" placeholder="Ej. Ana López" style="padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;">
+
+                <label style="font-weight: 500; color: #444;">Correo electrónico</label>
+                <input type="email" id="email-cliente-carrito" placeholder="Tu correo electrónico" style="padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;">
+
+                <label style="font-weight: 500; color: #444;">Teléfono (opcional)</label>
+                <input type="text" id="telefono-cliente-carrito" placeholder="Ej. 809-555-5555" style="padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;">
+
+                <label style="font-weight: 500; color: #444;">Notas o dedicatoria</label>
+                <textarea id="nota-carrito" rows="3" placeholder="Ej. Sin nueces / Para las 4 PM" style="padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;"></textarea>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" onclick="mostrarResumenModal()" style="background: linear-gradient(135deg, #d4af37, #b88a2c); color: white; border: 1px solid #a67428; padding: 14px 18px; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(184,138,44,0.3);">
+                        Confirmar pedido y enviar recibo
+                    </button>
+                    <button type="button" id="btn-limpiar-carrito" onclick="limpiarCarrito()" style="background: #f5f5f5; color: #444; border: 1px solid #ccc; padding: 14px 18px; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer;">
+                        Limpiar carrito
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto-pedidos" class="contenedor-contacto-pedidos">
+        <div class="bloque-contacto">
+            <h2 class="titulo-compacto">Contacto</h2>
+            <div class="info-texto">
+                <p>📍 <strong>Dirección:</strong> Respaldo 4ta, SDE</p>
+                <p>📧 <strong>Correo:</strong> rosariocakes6@gmail.com</p>
+                <p>⏰ <strong>Horario:</strong> Mar-Sáb, 9am - 5pm</p>
+            </div>
+            <div class="mapa-mini">
+                <iframe src="https://www.google.com/maps/embed?..." width="100%" height="150" style="border:0;" loading="lazy"></iframe>
+            </div>
+            <div class="redes-sociales">
+                <p class="texto-redes">¡Síguenos en nuestras redes sociales!</p>
+                <a href="https://www.facebook.com/profile.php?id=61590528072722" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/rosariocakes02/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cursos" class="seccion-cursos">
+        <h2>Cursos y Talleres</h2>
+        <p>¿Te apasiona el mundo de la repostería? Aprende mis técnicas artesanales desde cero y lleva tus habilidades al siguiente nivel.</p>
+        
+        <div class="cursos-contenedor">
+            <div class="curso-card">
+                <img src="IMG/curso1.jpg" alt="Taller de Repostería Básica">
+                <h3>Repostería Básica y Cupcakes</h3>
+                <p>Aprende a hornear, nivelar y decorar tus propios pastelitos y bizcochos artesanales con un toque profesional.</p>
+                <a href="https://wa.me/18497854475?text=Hola,%20me%20interesa%20reservar%20mi%20cupo%20para%20el%20taller%20de%20Repostería%20Básica%20y%20Cupcakes" target="_blank" class="precio-curso">¡Reserva tu cupo!</a>
+            </div>
+            
+            <div class="curso-card">
+                <img src="IMG/curso2.jpg" alt="Taller de Decoración Avanzada">
+                <h3>Decoración con Cremas y Técnicas Pro</h3>
+                <p>Domina el uso de la manga pastelera, alisados perfectos y detalles finos para momentos inolvidables.</p>
+                <a href="https://wa.me/18497854475?text=Hola,%20me%20interesa%20reservar%20mi%20cupo%20para%20el%20taller%20de%20Decoración%20con%20Cremas%20y%20Técnicas%20Pro" target="_blank" class="precio-curso">¡Reserva tu cupo!</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="resenas" style="padding: 60px 20px; text-align: center; background: #fff;">
+        <h2 style="font-family: 'Cormorant Garamond', serif; color: #b88a2c; font-size: 40px;">Déjanos tu reseña</h2>
+        <div class="bloque-resena" style="max-width: 400px; margin: 20px auto; padding: 25px; border: 1px solid #e6d5b8; border-radius: 5px;">
+            <form id="form-resena">
+                <input type="text" id="nombre-cliente" placeholder="Tu nombre" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #e6d5b8; border-radius: 5px;">
+                <label style="display:block; margin: 10px 0; font-family: 'Montserrat';">Calificación:</label>
+                <select id="estrellas" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #e6d5b8; border-radius: 5px;">
+                    <option value="⭐⭐⭐⭐⭐">5 Estrellas (Excelente)</option>
+                    <option value="⭐⭐⭐⭐">4 Estrellas (Muy bueno)</option>
+                    <option value="⭐⭐⭐">3 Estrellas (Bueno)</option>
+                    <option value="⭐⭐">2 Estrellas (Regular)</option>
+                    <option value="⭐">1 Estrella (Malo)</option>
+                </select>
+                <textarea id="comentario-cliente" placeholder="Tu comentario" required style="width: 100%; padding: 10px; margin-bottom: 15px; height: 80px; border: 1px solid #e6d5b8; border-radius: 5px;"></textarea>
+                <button type="button" onclick="enviarResenaWhatsApp()" style="width: 100%; padding: 12px; background: #40e0d0; color: white; border: none; border-radius: 5px; cursor: pointer;">Enviar Reseña</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="btn-chat-bot" onclick="abrirChatBot()" style="position: fixed; bottom: 20px; right: 20px; background-color: #40e0d0; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+        <i class="fas fa-robot" style="font-size: 25px;"></i>
+    </div>
+
+    <div id="modal-chat-bot" style="display: none; position: fixed; bottom: 100px; right: 20px; width: 280px; background: white; padding: 20px; border-radius: 15px; border: 1px solid #e6d5b8; z-index: 9998; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <h3 style="margin-top: 0; color: #b88a2c;">Hola! ¿En qué te ayudo? 🍰</h3>
+        <button onclick="window.open('https://wa.me/18497854475', '_blank')" style="display:block; width:100%; margin-bottom:10px; padding:8px; cursor:pointer;">💬 Hacer un pedido</button>
+        <button onclick="location.href='#contacto-pedidos'" style="display:block; width:100%; margin-bottom:10px; padding:8px; cursor:pointer;">📍 Ubicación</button>
+        <button onclick="toggleFAQ()" style="display:block; width:100%; margin-bottom:10px; padding:8px; cursor:pointer; background:#fffaf1;">❓ Preguntas Frecuentes</button>
+        
+        <div id="faq-section" style="display:none; font-size: 12px; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+            <p><strong>¿Con cuánto tiempo pedir?</strong><br>Mínimo 48 horas antes.</p>
+            <p><strong>¿Aceptan transferencias?</strong><br>Sí, aceptamos transferencias y efectivo.</p>
+        </div>
+
+        <button onclick="document.getElementById('modal-chat-bot').style.display='none'" style="display:block; width:100%; padding:5px; margin-top:10px; cursor:pointer; background: #eee; border:none; font-size: 12px;">Cerrar</button>
+    </div>
+
+    <footer style="background-color: #fcf9f5; color: #666; text-align: center; padding: 25px 20px; font-size: 0.95rem; border-top: 1px solid #e0d8cc; margin-top: 30px;">
+        <p>&copy; 2026 Repostería Artesanal Rosario. Todos los derechos reservados.</p>
+        <p>
+            <a href="#" onclick="document.getElementById('modal-politicas').showModal(); return false;" style="color: #fd79a8; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                Políticas de Privacidad
+            </a>
+        </p>
+    </footer>
+
+    <dialog id="modal-politicas" style="padding: 40px; border-radius: 12px; border: 1px solid #d4af37; max-width: 700px; width: 90%; background-color: #fefefe; box-shadow: 0 5px 30px rgba(0,0,0,0.2);">
+        <h2 style="color: #fd79a8; text-align: center; margin-bottom: 20px;">Políticas de Privacidad</h2>
+        <p style="color: #555; line-height: 1.6; margin-bottom: 15px;">En <strong>Repostería Artesanal Rosario</strong> valoramos tu privacidad y la seguridad de tus datos personales. Esta política describe cómo manejamos la información que compartes con nosotros a través de nuestra web y canales de contacto directo (como WhatsApp).</p>
+        
+        <h3 style="color: #00cec9; margin-top: 15px; font-size: 1.2rem;">1. Información que recopilamos</h3>
+        <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">Recopilamos únicamente los datos básicos necesarios para procesar tus pedidos de repostería y reservas de cursos (nombre, teléfono y detalles del pedido) cuando te comunicas con nosotros.</p>
+        
+        <h3 style="color: #00cec9; margin-top: 15px; font-size: 1.2rem;">2. Uso de la información</h3>
+        <p style="color: #666; line-height: 1.6; margin-bottom: 15px;">Tus datos son utilizados exclusivamente para gestionar la entrega de tus productos, confirmar tus cupos en los talleres y comunicarnos contigo sobre tu solicitud. No compartimos ni vendemos información personal a terceros.</p>
+        
+        <h3 style="color: #00cec9; margin-top: 15px; font-size: 1.2rem;">3. Seguridad</h3>
+        <p style="color: #666; line-height: 1.6; margin-bottom: 25px;">Implementamos medidas razonables para proteger la información que nos proporcionas de manera directa en el marco de nuestras operaciones artesanales.</p>
+        
+        <div style="text-align: center;">
+            <button onclick="document.getElementById('modal-politicas').close()" style="background-color: #fd79a8; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: bold;">Cerrar</button>
+        </div>
+    </dialog>
+
+    <script>
+        function abrirChatBot() {
+            var chat = document.getElementById('modal-chat-bot');
+            if (chat) {
+                chat.style.display = (chat.style.display === 'none' || chat.style.display === '') ? 'block' : 'none';
+            }
+        }
+
+        function toggleFAQ() {
+            var faq = document.getElementById('faq-section');
+            if (faq) {
+                faq.style.display = (faq.style.display === 'block') ? 'none' : 'block';
+            }
+        }
+
+        function renderizarProductosDirectos() {
+            const contenedorBizcochos = document.getElementById('galeria-bizcochos-directa');
+            const contenedorPostres = document.getElementById('galeria-postres-directa');
+
+            if (contenedorBizcochos) {
+                let htmlBizcochos = '';
+                for (let i = 1; i <= 42; i++) {
+                    let precio = 1000 + (i * 75);
+                    htmlBizcochos += `
+                        <div class="producto-item">
+                            <img src="IMG/bizcochos/bizcocho${i}.jpg" alt="Bizcocho ${i}" onerror="this.src='https://via.placeholder.com/150?text=Sin+Imagen'">
+                            <p style="margin:8px 0 4px;font-weight:600;font-size:0.9em;">Bizcocho ${i}</p>
+                            <p style="color:#28a745;font-weight:bold;margin-bottom:8px;font-size:0.9em;">RD$ ${precio.toFixed(2)}</p>
+                            <button onclick="agregarAlCarrito('Bizcocho Artesanal ${i}', ${precio}, 'bizcochos')" style="background:#007bff;color:white;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;width:100%;">Añadir al carrito</button>
+                        </div>
+                    `;
+                }
+                contenedorBizcochos.innerHTML = htmlBizcochos;
+            }
+
+            if (contenedorPostres) {
+                let htmlPostres = '';
+                for (let i = 1; i <= 18; i++) {
+                    let ext = (i >= 16) ? 'jpeg' : 'jpg';
+                    let precio = 200 + (i * 35);
+                    htmlPostres += `
+                        <div class="producto-item">
+                            <img src="IMG/postres/postre${i}.${ext}" alt="Postre ${i}" onerror="this.src='https://via.placeholder.com/150?text=Sin+Imagen'">
+                            <p style="margin:8px 0 4px;font-weight:600;font-size:0.9em;">Postre ${i}</p>
+                            <p style="color:#28a745;font-weight:bold;margin-bottom:8px;font-size:0.9em;">RD$ ${precio.toFixed(2)}</p>
+                            <button onclick="agregarAlCarrito('Postre Fino ${i}', ${precio}, 'postres')" style="background:#007bff;color:white;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;width:100%;">Añadir al carrito</button>
+                        </div>
+                    `;
+                }
+                contenedorPostres.innerHTML = htmlPostres;
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderizarProductosDirectos);
+        } else {
+            renderizarProductosDirectos();
+        }
+
+        window.addEventListener("DOMContentLoaded", function () {
+            setTimeout(function() {
+                var chat = document.getElementById('modal-chat-bot');
+                if (chat) {
+                    chat.style.display = 'block';
+                }
+            }, 1000);
+        });
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("CxpaX7kbCtjpnS_HD");
+        })();
+    </script>
+    <script src="JS/scripts.js"></script>
+</body>
+</html>
